@@ -1,1 +1,1 @@
-{"name":"Auto Mensaje","description":"Envia un mensaje a un canal cada X minutos","authors":[{"name":"Yo"}],"main":"index.js","vendetta":{"icon":"ic_mic_neutral_24px"},"hash":"3f6bac96a3c7eb16bef727ef5340c5be1565b736ddc7ac6920462968b2b8d3a2"}
+{"name":"Auto Mensaje","description":"Mensajes cada X minutos y entrar a canales de voz","authors":[{"name":"Yo"}],"main":"index.js","vendetta":{"icon":"ic_mic_neutral_24px"},"hash":"b6fb923efffadcf9538020546933e0850c29ed2f9ac653f62af361473a515ca6"}
