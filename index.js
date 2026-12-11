@@ -3,10 +3,10 @@ const React=a.React,ReactNative=a.ReactNative,FluxDispatcher=a.FluxDispatcher;
 const findByProps=R.findByProps,findByName=R.findByName;
 const patcher=n.patcher,logger=n.logger,storage=i.storage,vendetta=n;
 const Forms=y.Forms,useProxy=p.useProxy;
-const MIN_MINUTES = 0, MAX_MINUTES = 1440, MIN_MS = 2;
+const MIN_MINUTES = 1, MAX_MINUTES = 1440;
 if (storage.channelId === undefined) storage.channelId = "";
 if (storage.message === undefined) storage.message = "hola";
-if (storage.minutes === undefined) storage.minutes = "0";
+if (storage.minutes === undefined) storage.minutes = "1";
 if (storage.voiceId === undefined) storage.voiceId = "";
 storage.voiceStatus = "";
 if (storage.running === undefined) storage.running = false;
@@ -27,7 +27,7 @@ function readConfig() {
   const channelId = String(storage.channelId || "").trim();
   const message = String(storage.message || "");
   const minutes = Number(String(storage.minutes || "").trim().replace(",", "."));
-  if (!/^\d{15,21}\$/.test(channelId)) return { error: "ID de canal invalido (solo numeros)" };
+  if (!/^\d{15,21}$/.test(channelId)) return { error: "ID de canal invalido (solo numeros)" };
   if (!message.trim()) return { error: "El mensaje esta vacio" };
   if (message.length > 2000) return { error: "El mensaje pasa de 2000 caracteres" };
   if (!(minutes >= MIN_MINUTES && minutes <= MAX_MINUTES))
@@ -61,15 +61,14 @@ function start() {
   if (cfg.error) { storage.status = cfg.error; return; }
   storage.running = true;
   storage.status = "Activo";
-  const ms = Math.max(cfg.minutes * 60000, MIN_MS);
-  timer = setInterval(function () { send(cfg); }, ms);
+  timer = setInterval(function () { send(cfg); }, cfg.minutes * 60000);
   send(cfg);
 }
 
 function resume() {
   const cfg = readConfig();
   if (cfg.error) { stop(cfg.error); return; }
-  const every = Math.max(cfg.minutes * 60000, MIN_MS);
+  const every = cfg.minutes * 60000;
   const elapsed = Date.now() - (storage.lastSent || 0);
   const wait = Math.min(every, Math.max(STARTUP_DELAY, every - elapsed));
   storage.status = "Activo (retomado al abrir Discord)";
@@ -87,7 +86,7 @@ function edit(key, value) {
 
 function joinVoice() {
   const id = String(storage.voiceId || "").trim();
-  if (!/^\d{15,21}\$/.test(id)) { storage.voiceStatus = "ID de canal de voz invalido (solo numeros)"; return; }
+  if (!/^\d{15,21}$/.test(id)) { storage.voiceStatus = "ID de canal de voz invalido (solo numeros)"; return; }
   try {
     const Channels = findByProps("getChannel", "getDMFromUserId");
     if (Channels) {
@@ -127,7 +126,7 @@ function Settings() {
         value: storage.channelId, onChange: function (v) { edit("channelId", v); } }),
       h(FormInput, { title: "Mensaje", placeholder: "hola",
         value: storage.message, onChange: function (v) { edit("message", v); } }),
-      h(FormInput, { title: "Cada cuantos minutos (0 = 2 ms)", placeholder: "0", keyboardType: "numeric",
+      h(FormInput, { title: "Cada cuantos minutos (minimo 1)", placeholder: "1", keyboardType: "numeric",
         value: storage.minutes, onChange: function (v) { edit("minutes", v); } }),
       h(FormSwitchRow, { label: "Activar", value: !!storage.running,
         onValueChange: function (v) { if (v) start(); else stop(); } }),
@@ -155,4 +154,5 @@ function onLoad() {
 // Solo se llama al desactivar el plugin, no al cerrar Discord.
 function onUnload() { clearVoiceTimer(); stop(); }
 var g={onLoad:typeof onLoad==="function"?onLoad:undefined,onUnload:typeof onUnload==="function"?onUnload:undefined,settings:typeof Settings==="function"?Settings:undefined};
-return u.default=g,Object.
+return u.default=g,Object.defineProperty(u,"__esModule",{value:!0}),u
+})({},vendetta.metro.common,vendetta.metro,vendetta.plugin,vendetta,vendetta.ui.components,vendetta.storage);
