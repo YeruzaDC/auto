@@ -24,7 +24,7 @@ function stop(reason) {
 }
 
 function readConfig() {
-  const channelId = String(storage.channelId || "").trim();
+  const channelId = String(storage.channelId || "").replace(/[<#>]/g, "").replace(/[^\d]/g, "").trim();
   const message = String(storage.message || "");
   const minutes = Number(String(storage.minutes || "").trim().replace(",", "."));
   if (!/^\d{15,21}\$/.test(channelId)) return { error: "ID de canal invalido (solo numeros)" };
