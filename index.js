@@ -155,4 +155,5 @@ function onLoad() {
 // Solo se llama al desactivar el plugin, no al cerrar Discord.
 function onUnload() { clearVoiceTimer(); stop(); }
 var g={onLoad:typeof onLoad==="function"?onLoad:undefined,onUnload:typeof onUnload==="function"?onUnload:undefined,settings:typeof Settings==="function"?Settings:undefined};
-return
+return u.default=g,Object.defineProperty(u,"__esModule",{value:!0}),u
+})({},vendetta.metro.common,vendetta.metro,vendetta.plugin,vendetta,vendetta.ui.components,vendetta.storage);
