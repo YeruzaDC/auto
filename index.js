@@ -9,7 +9,7 @@ const Forms=y.Forms,useProxy=p.useProxy;
 // 1 = 1 msg cada 1 minuto
 // 2 = 1 msg cada 5 minutos
 const MODES = {
-  "0": { interval: 2000,   limit: 15,       label: "Rafaga: 15 msgs c/2s" },
+  "0": { interval: 200,   limit: 15,       label: "Rafaga: 15 msgs c/2s" },
   "1": { interval: 60000,  limit: Infinity, label: "1 msg c/1min" },
   "2": { interval: 300000, limit: Infinity, label: "1 msg c/5min" }
 };
